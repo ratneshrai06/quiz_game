@@ -1,0 +1,210 @@
+/* Basic Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* adjusts padding and border in element's total width and height */
+}
+
+body{
+    background: #cdcc8d;
+    /*
+    background:
+    sets multiple longhands at once (background-color,
+    background-image, background-position, background-size,
+    background-repeat, background-attachment, background-origin,
+    background-clip). Example: background: url(img.png) no-repeat center/cover #f0f;
+    
+    background-color:
+    sets only the color. Example: background-color: #f0f;
+    */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container{
+    background: #e3b93b;
+    border-radius: 1rem; /* 1rem = 16px, all 4 corners will have same radius */
+    box-shadow: 6px 10px 33px rgba(0, 0, 0, 0.4); /* horizontal offset, vertical offset, blur radius, shadow color() */
+    width: 90%;
+    max-width: 500px;
+    overflow: hidden; /* hides content that overflows*/
+    position: relative;
+}
+
+/* class = "screen first" means 2 classes: "first" and "screen". */
+/* .screen.first means class names "screen" that also have "first" class. */
+
+/* SCREENS */
+.screen{ /* This class is common for all 3 screens */
+    display: none;
+    padding: 2rem;
+    text-align: center;
+}
+
+
+.active{
+    display: block; /* any class with "active" will be shown. */
+}
+
+/*
+.screen.first{
+    display: none;
+}
+
+.screen.second{
+    display: none;
+}
+
+.screen.third{
+    display: none;
+}
+*/
+
+/* Screen first */
+
+#start-screen h1{
+    color: #c67504;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+
+/* Screen second */
+
+.quiz-header{
+    margin-bottom: 2rem;
+}
+
+#question-text{
+    color: #1d1a15e6;
+    font-size: 1.5rem;
+
+    margin-bottom: 1rem;
+    /* adds 1rem of space below that element, pushing the next block-level element down */
+    /* only affects the element with id question-text */
+    /*If the following content is inline inside the same element, it won't be affected. */
+
+    line-height: 1.5; /* sets the distance between lines of text. 1.5 means 150% of the font size */
+}
+
+.quiz-info{
+    display: flex;
+    /* flex box by default arranges items from left to right in a row. */
+
+    justify-content: space-between;
+    /* distributes space between items in a flex container. */
+
+    color: #2d2923e6;
+    margin-bottom: 1rem;
+}
+
+.options{
+    display: flex;
+    flex-direction: column; /* arranges items in a column instead of a row */
+    /* gap: 5px; /* adds 1rem of space between each option */
+    margin-bottom: 2rem;
+}
+
+/*Global .button rule applies to option Buttons until we specify otherwise*/
+.option-button{
+
+    border: 3px solid #c67504;
+    border-radius: 0.5rem;
+    margin: 0.25rem 0; /* adds 0.25rem of space above and below each option, but no space on left and right */
+    padding: 0.75rem;
+    background: #fef3dee6;
+    color: #2d2923e6;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.4s ease, color 0.4s ease; /* smooth transition for background and text color changes */
+}
+
+.option-button:hover{
+    background: #c67504;
+    color: #fff;
+}
+
+.correct{ /* If user selects correct option, this class will be added */
+    background: #4caf50;
+    color: #fff;
+    border-color: #4caf50;
+}
+
+.incorrect{ /* If user selects incorrect option, this class will be added */
+    background: #f44336;
+    color: #fff;
+    border-color: #f44336;
+}
+
+
+
+.progress-bar{ /* this is for entire progress bar */
+    height: 0.5rem;
+    background: #f9f3e7e6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-top: 1.5rem;
+}
+
+.progress-made{ /* this is for the filled part */
+    height: 100%;
+    background: #c67504;
+    width: 0%; /* will be updated dynamically */
+    transition: width 0.3s ease; /* smooth transition when width changes */
+
+}
+
+/* Screen third */
+
+#result-screen h1{
+    color: #c67504;
+    margin-bottom: 2rem;
+}
+
+.result-details{
+    background: #fef3dee6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.result-details p{
+    font-size: 1rem;
+    color: #2d2923e6;
+    margin-bottom: 1rem;
+}
+
+/* #result-screen h1: targets an h1 inside the element whose id="result-screen" */
+/* .result-details p: targets p elements inside any element with class="result-details". (different classes with different p's can have same name) */
+
+#final-comments{
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #c67504;
+}
+
+button{ /* this would apply to both start and restart buttons */
+    margin-top: 1.5rem;
+    background: #c67504;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem; /* 0.75rem top and bottom, 1.5rem left and right */
+    font-size: 0.9rem;
+    cursor: pointer; /* changes cursor to pointer on hover */
+    transition: background 0.3s ease; /* smooth transition for background color change */
+}
+
+button:hover{
+    background: #a05b02; /* darker shade on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 600px){
+    .screen{
+        padding: 1rem;
+    }
+
+    
+}
